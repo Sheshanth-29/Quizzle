@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
   }
 
   const topic = String((body && body.topic) || '').trim().slice(0, 120);
-  const count = Math.min(Math.max(parseInt(body && body.count, 10) || 5, 1), 10);
+  const count = Math.min(Math.max(parseInt(body && body.count, 10) || 5, 1), 50);
 
   if (!topic) {
     return res.status(400).json({ error: 'Please enter a topic.' });
@@ -116,7 +116,7 @@ Where correctAnswer is the 0-based index (0, 1, 2, or 3) of the correct option.`
           contents: [{ parts: [{ text: `${systemPrompt}\n\nTopic: "${topic}"` }] }],
           generationConfig: {
             temperature: 0.7,
-            maxOutputTokens: 2048,
+            maxOutputTokens: 8192,
             responseMimeType: 'application/json'
           }
         })
